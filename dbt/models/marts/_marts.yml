@@ -1,0 +1,72 @@
+
+version: 2
+
+models:
+  - name: dim_date
+    description: "Dimension des dates d'observation."
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_chain
+    description: "Dimension des blockchains."
+    columns:
+      - name: chain_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_project
+    description: "Dimension des projets DeFi."
+    columns:
+      - name: project_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_pool
+    description: "Dimension des pools DeFi."
+    columns:
+      - name: pool_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_yield_daily
+    description: >
+      Table de faits des rendements DeFi.
+      Grain : une observation par pool et par date.
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: chain_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_chain')
+                field: chain_key
+
+      - name: project_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_project')
+                field: project_key
+
+      - name: pool_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_pool')
+                field: pool_key
